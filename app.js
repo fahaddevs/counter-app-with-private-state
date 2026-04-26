@@ -1,0 +1,39 @@
+'use strict';
+
+function createCounter(){
+  let count = 0;
+
+  return {
+    increment(){
+      count++;
+      return count;
+    },
+    decrement(){
+      count--;
+      return count;
+    },
+    reset(){
+      count = 0;
+      return count;
+    }
+  }
+}
+
+const counter = createCounter();
+
+const count = document.getElementById('count');
+const increment = document.getElementById('increment-btn');
+const decrement = document.getElementById('decrement-btn');
+const reset = document.getElementById('reset-btn');
+
+increment.addEventListener("click", () => {
+  count.textContent = counter.increment();
+});
+
+decrement.addEventListener("click", () => {
+  count.textContent = counter.decrement();
+});
+
+reset.addEventListener("click", () => {
+  count.textContent = counter.reset();
+})
