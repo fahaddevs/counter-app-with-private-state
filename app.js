@@ -9,7 +9,9 @@ function createCounter(){
       return count;
     },
     decrement(){
-      count--;
+      if (count > 0) {
+        count--;
+      }
       return count;
     },
     reset(){
