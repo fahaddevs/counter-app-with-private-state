@@ -1,11 +1,15 @@
 'use strict';
 
-function createCounter(){
+function createCounter(maxValue){
   let count = 0;
 
   return {
     increment(){
-      count++;
+      if(count < maxValue) {
+        count++;
+      } else {
+        console.log("Max limit exceed");
+      }
       return count;
     },
     decrement(){
@@ -21,7 +25,7 @@ function createCounter(){
   }
 }
 
-const counter = createCounter();
+const counter = createCounter(10);
 
 const count = document.getElementById('count');
 const increment = document.getElementById('increment-btn');
